@@ -1,29 +1,35 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ExamScheduleApp.Model
+﻿namespace ExamScheduleApp.Model
 {
     public class ExamSchedule
     {
-        public string Surname { get; set; }
-        public string SecondSurname { get; set; }
-        public DateTime? ExamDate { get; set; }
-        public string Subject { get; set; }
-        public string Group { get; set; }
-        public string ExamTime { get; set; }
+        public int Id { get; set; }
+        public int Teacher1Id { get; set; }
+        public int? Teacher2Id { get; set; }
+        public string Teacher1Name { get; set; }
+        public string Teacher2Name { get; set; }
+        public int SubjectId { get; set; }
+        public string SubjectName { get; set; }
+        public int GroupId { get; set; }
+        public string GroupName { get; set; }
+        public string DepartmentName { get; set; }
         public string Classroom { get; set; }
+        public string ExamDate { get; set; }
+        public string ExamTime { get; set; }
         public string ExamType { get; set; }
 
-        public ExamSchedule(string surname, string secondSurname, DateTime? examDate, string subject, string group, string time, string classroom, string type)
+        public ExamSchedule() { }
+
+        // Конструктор для обратной совместимости
+        public ExamSchedule(string surname, string secondSurname, string examDate,
+                                  string subject, string group, string department,
+                                  string time, string classroom, string type)
         {
-            Surname = surname;
-            SecondSurname = secondSurname;
+            Teacher1Name = surname;
+            Teacher2Name = secondSurname;
             ExamDate = examDate;
-            Subject = subject;
-            Group = group;
+            SubjectName = subject;
+            GroupName = group;
+            DepartmentName = department;
             ExamTime = time;
             Classroom = classroom;
             ExamType = type;
